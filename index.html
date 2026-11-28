@@ -566,6 +566,7 @@ main { gap:12px; }
 .img-grid { grid-template-columns: minmax(0, 640px) minmax(0, 1fr); align-items: start; }
 .img-main { min-width: 0; }
 #emoCanvas[hidden] { display: none; }
+#imgRetry[hidden] { display: none; }
 .img-note { margin: 0.5rem 0 0.25rem; color: var(--muted); max-width: 640px; }
 .img-legend { list-style: none; margin: 0 0 0.5rem; padding: 0; max-width: 640px; }
 .img-legend li { padding: 2px 0 2px 14px; position: relative; line-height: 1.5; }
@@ -809,20 +810,22 @@ main { gap:12px; }
 
     <!-- 4단: 감정 이미지(F-13) -->
     <section id="image" class="panel" aria-labelledby="imgTitle">
-      <div class="sec-head"><h2 id="imgTitle" class="sec-title">감정 이미지</h2><span class="small muted">창가와 풍경으로 옮긴 결합 감정 · 브라우저가 직접 그림</span></div>
+      <div class="sec-head"><h2 id="imgTitle" class="sec-title">감정 이미지</h2><span class="small muted">작품별 대표 AI 이미지 · 기본 50% 장면 참고</span></div>
       <div class="img-grid">
         <div class="img-main">
-          <canvas id="emoCanvas" width="1280" height="720" role="img" aria-label="감정 이미지"></canvas>
-          <p id="imgEmpty" class="notice small" hidden></p>
-          <p id="imgNote" class="img-note small">감정 비율을 풍경·빛·색감과 선택적인 인물로 옮긴 상징적 장면입니다. 시에 실제로 등장하는 장면과 다를 수 있습니다.</p>
-          <ul id="imgLegend" class="img-legend small" aria-label="이 그림에 적용한 감정과 표현 요소"></ul>
-          <details id="imgRule" class="img-rule small"><summary>대표 이미지의 기준(기본 50%) <span id="imgRuleSum" class="muted"></span></summary><ul id="imgRuleList"></ul></details>
+          <canvas id="emoCanvas" width="1280" height="720" role="img" aria-label="대표 이미지"></canvas>
+          <p id="imgEmpty" class="notice small" role="status" aria-live="polite" hidden></p>
+          <div class="row-btns"><button type="button" id="imgRetry" class="tbtn" hidden>다시 시도</button></div>
+          <p id="imgNote" class="img-note small">작품별로 미리 제작한 대표 AI 이미지입니다. 사전 반영 비율을 바꿔도 그림은 유지되며, 분석 수치와 추천은 선택한 비율에 따라 달라집니다.</p>
+          <p id="imgLegendCap" class="small muted">제작 참고값 · 기본 50% (현재 선택한 비율의 분석 결과와 다를 수 있음)</p>
+          <ul id="imgLegend" class="img-legend small" aria-label="대표 이미지 제작 참고값(기본 50%)"></ul>
+          <details id="imgRule" class="img-rule small"><summary>대표 이미지 제작 기준 · 기본 50% <span id="imgRuleSum" class="muted"></span></summary><ul id="imgRuleList"></ul></details>
           <div class="row-btns"><button type="button" id="imgSave" class="tbtn">PNG로 저장</button><span id="imgSaveMsg" class="small muted" aria-live="polite"></span></div>
         </div>
         <div>
-          <h3 class="mini-title">AI 이미지용 프롬프트</h3>
-          <p class="small muted">위 장면과 같은 내용의 글입니다. 복사해 이미지 생성 서비스에 직접 붙여 넣어 쓰는 선택 기능이며, 이 웹앱은 어떤 서비스도 호출하지 않고 API 키도 쓰지 않습니다.</p>
-          <textarea id="imgPrompt" rows="10" readonly aria-label="AI 이미지용 프롬프트"></textarea>
+          <h3 class="mini-title">AI 이미지 제작 참고 프롬프트</h3>
+          <p class="small muted">기본 50%의 장면 규칙을 바탕으로 정리한 참고 문장입니다. 실제 제작 이미지와 세부 표현은 다를 수 있습니다. 복사해 쓰는 선택 기능이며, 이 웹앱은 어떤 이미지 생성 서비스도 호출하지 않고 API 키도 쓰지 않습니다.</p>
+          <textarea id="imgPrompt" rows="10" readonly aria-label="AI 이미지 제작 참고 프롬프트"></textarea>
           <div class="row-btns"><button type="button" id="imgCopy" class="tbtn">프롬프트 복사</button><span id="imgCopyMsg" class="small muted" aria-live="polite"></span></div>
         </div>
       </div>
@@ -3095,126 +3098,6 @@ window.POEM_DATA = [
   ]
  },
  {
-  "id": "ogamdo",
-  "order": 16,
-  "title": "오감도 시제1호",
-  "poet": "이상",
-  "year": "1934",
-  "yearKind": "신문 발표",
-  "yearBasis": "백과사전 기준(『조선중앙일보』 1934년 7월 24일, 연작 첫 회). 앱 본문은 위키문헌에 올라 있는 신문 지면 스캔의 판독본이며, 판독문을 그 스캔과 대조했다.",
-  "created": null,
-  "firstPub": "『조선중앙일보』(1934.7.24)",
-  "collected": null,
-  "poetDeath": 1937,
-  "source": "『조선중앙일보』(1934.7.24) 지면 — 위키문헌 스캔 판독본",
-  "sourceUrl": "https://ko.wikisource.org/wiki/오감도",
-  "edition": {
-   "type": "scan",
-   "label": "스캔 판독본",
-   "scan": "이상 오감도 조선중앙일보(1934).pdf, 1쪽",
-   "proofreadLevel": 3,
-   "scanChecked": true
-  },
-  "textMethod": "위키문헌 스캔 판독문(Page: 이름공간)을 API로 내려받아 옮기고, 같은 쪽의 스캔 이미지(이상 오감도 조선중앙일보(1934).pdf, 1쪽)를 열어 한 줄씩 대조했다. 판독문은 위키문헌에서 ‘교정 완료(level 3)’ 상태. 대조에서 판독 오류 1가지를 찾아 스캔대로 고쳤다(fixes).",
-  "textCheck": "2026-11-28: 위키문헌 문서와 판독문 쪽을 다시 내려받아 같은 처리로 만든 본문이 앱 본문과 글자·문장부호·행·연까지 같음을 확인했다. 판독문은 이전 작업에서 스캔 이미지(이상 오감도 조선중앙일보(1934).pdf, 1쪽)와 한 줄씩 대조했고, 차이는 ‘고친 곳’에 적었다. 원전 실물은 보지 않았다.",
-  "titleInEdition": "烏瞰圖 詩第一號",
-  "titleNote": null,
-  "epigraph": null,
-  "afterword": null,
-  "text": "十三人의兒孩가道路로疾走하오。\n(길은막달은골목이適當하오。)\n\n第一의兒孩가무섭다고그리오。\n第二의兒孩도무섭다고그리오。\n第三의兒孩도무섭다고그리오。\n第四의兒孩도무섭다고그리오。\n第五의兒孩도무섭다고그리오。\n第六의兒孩도무섭다고그리오。\n第七의兒孩도무섭다고그리오。\n第八의兒孩도무섭다고그리오。\n第九의兒孩도무섭다고그리오。\n第十의兒孩도무섭다고그리오。\n\n第十一의兒孩가무섭다고그리오。\n第十二의兒孩도무섭다고그리오。\n第十三의兒孩도무섭다고그리오。\n十三人의兒孩는무서운兒孩와무서워하는兒孩와그러케뿐이모혓소。(다른事情은업는것이차라리나앗소)\n\n그中에一人의兒孩가무서운兒孩라도좃소。\n그中에二人의兒孩가무서운兒孩라도좃소。\n그中에二人의兒孩가무서워하는兒孩라도좃소。\n그中에一人의兒孩가무서워하는兒孩라도좃소。\n\n(길은뚤닌골목이라도適當하오。)\n十三人의兒孩가道路로疾走하지아니하야도좃소。",
-  "orig": null,
-  "fixes": [
-   {
-    "from": ".",
-    "to": "。",
-    "count": 22,
-    "why": "신문 지면 스캔에는 고리점(。)으로 인쇄됨. 판독문은 마침표(.)로 적었다",
-    "evidence": []
-   }
-  ],
-  "note": "붙여쓰기와 한자는 지면 그대로 둔다. 제10과 제11 사이의 빈 줄은 지면의 행간에서도 확인된다.",
-  "notes": [
-   "붙여쓰기와 한자는 지면 그대로 둔다. 제10과 제11 사이의 빈 줄은 지면의 행간에서도 확인된다."
-  ],
-  "pubSources": [
-   {
-    "label": "한국민족문화대백과사전 「오감도」",
-    "url": "https://encykorea.aks.ac.kr/Article/E0038074"
-   }
-  ],
-  "deathSources": [
-   {
-    "label": "한국민족문화대백과사전 「이상」",
-    "url": "https://encykorea.aks.ac.kr/Article/E0044568"
-   }
-  ],
-  "inExample": false,
-  "group": "fear",
-  "groupNote": "작품을 고를 때 염두에 둔 정서(편집용 라벨). 분석 결과나 해석 프로필에 쓰지 않는다.",
-  "theme": "막다른 골목을 질주하는 열세 아이의 공포와, 그 조건을 스스로 풀어 버리는 결말이 함께 만드는 불안과 부조리",
-  "speaker": "상황을 보고하듯 말하는 관찰자",
-  "devices": "기계적 반복과 나열, 띄어쓰기를 하지 않은 표기, 한자 혼용, 모순된 진술(막달은골목/뚤닌골목)",
-  "deviceItems": [
-   "기계적 반복과 나열",
-   "띄어쓰기를 하지 않은 표기",
-   "한자 혼용",
-   "모순된 진술(막달은골목/뚤닌골목)"
-  ],
-  "key": "十三人의兒孩는무서운兒孩와무서워하는兒孩와그러케뿐이모혓소。(다른事情은업는것이차라리나앗소)",
-  "keyItems": [
-   "十三人의兒孩는무서운兒孩와무서워하는兒孩와그러케뿐이모혓소。(다른事情은업는것이차라리나앗소)"
-  ],
-  "interp": "열세 명의 아이가 막다른 골목으로 정해진 길을 질주하며 차례로 ‘무섭다’고 말하는 장면이 기계적으로 반복된다. 아이들은 무서운 아이와 무서워하는 아이로만 나뉘어, 두려움이 누구에게서 오는지조차 분명하지 않은 상태가 된다. 그런데 마지막 두 행은 길이 ‘뚤닌골목이라도’ 적당하고 질주하지 않아도 좋다고 말해, 처음에 세운 막다른 골목과 질주라는 조건을 스스로 풀어 버린다. 이 결말은 공포에서 벗어날 여지를 보여 준다고도, 조건이 무엇이든 상관없다는 부조리를 드러낸다고도 읽을 수 있다. 다만 앞에서 쌓인 공포가 이 한 문장으로 모두 지워진다고 단정하기는 어려워, 이 시는 출구가 없는 골목에만 갇힌 시라기보다 공포와 그 공포를 무의미하게 만드는 말이 함께 놓인 시로 읽힌다.",
-  "profile": {
-   "fear": 0.9,
-   "void": 0.5
-  },
-  "profileBasis": [
-   {
-    "k": "fear",
-    "kind": "structure",
-    "quote": "第一의兒孩가무섭다고그리오。",
-    "why": "‘무섭다고그리오’가 열세 번 반복되며 시를 채운다."
-   },
-   {
-    "k": "void",
-    "kind": "structure",
-    "quote": "十三人의兒孩가道路로疾走하지아니하야도좃소。",
-    "why": "열두 행 넘게 ‘무섭다고그리오’를 쌓은 뒤, 길은 ‘뚤닌골목이라도’ 적당하고 ‘道路로疾走하지아니하야도좃소’라고 한다 → 앞에서 정한 조건이 무엇이든 상관없다는 듯 풀어 버리는 태도 → 상황의 의미가 비어 있다는 허무로 읽을 수 있다(공포가 모두 사라졌다는 뜻은 아님).",
-    "tentative": "마지막 두 행을 공포에서 벗어날 여지로 읽거나, 출구 없는 불안의 연장으로 보아 불안·공포에 더하는 읽기도 가능하다."
-   }
-  ],
-  "profileNote": "사전 결과는 불안·공포 하나로만 이루어져 방향은 같다. 다만 같은 문장이 열세 번 반복되어 생긴 수치다. 마지막 두 행이 막다른 골목과 질주라는 조건을 ‘뚤닌골목이라도’, ‘아니하야도좃소’로 풀어 버리는 태도는 시어로 잡히지 않아 허무로(잠정) 더했다.",
-  "profileBy": "해석 강도는 AI가 초안을 쓰고 AI가 같은 기준으로 다시 검토한 값이다. 학생 본인의 최종 판단은 아직 반영 전이며, 모델 출력이나 객관적으로 검증된 감정값이 아니다.",
-  "themeLinks": [
-   {
-    "label": "무서운 아이와 무서워하는 아이",
-    "emos": [
-     "fear"
-    ]
-   },
-   {
-    "label": "조건을 풀어 버리는 결말의 부조리",
-    "emos": [
-     "void",
-     "fear"
-    ]
-   }
-  ],
-  "interpRefs": [],
-  "contrast": "해석도 불안을 중심으로 보되, 처음 세운 조건을 마지막 두 행이 스스로 풀어 버리는 부조리를 허무로(잠정) 더합니다.",
-  "misses": [
-   {
-    "no": 3,
-    "w": "무섭",
-    "kind": "repeat",
-    "reading": "번호만 다른 같은 문장이 이어지는 형식 자체가 이 시의 의미입니다. ‘무서운 아해’와 ‘무서워하는 아해’가 뒤섞이면서 두려움의 주체도 흐려집니다.",
-    "cause": "사전은 반복된 만큼 세고, 두려움을 주는 쪽과 받는 쪽을 구별하지 못합니다.",
-    "next": "반복은 한 범주 안에서는 비율을 바꾸지 않지만, ‘불안·공포 100%’라는 숫자가 시의 복잡함을 지나치게 단순하게 보이게 합니다. 반복 행 할인은 반복 자체가 의미인 시도 있어 기본값으로 넣지 않았습니다."
-   }
-  ]
- },
- {
   "id": "geoul",
   "order": 17,
   "title": "거울",
@@ -3760,7 +3643,7 @@ window.PROFILE_COMPARE = [
     { k: "fear", words: ["위태"], why: "상황 묘사어." },
     { k: "void", words: ["사라지", "사라진", "잃어", "잃었", "일헛", "꺼지", "부서지", "부서진", "쓰러지", "쓰러진", "흩어", "시들", "고립", "통속"], why: "사라짐·잃음·무너짐의 사건·이미지어와 상황어. 허무감을 직접 가리키는 말(허무, 덧없, 공허, 허망, 허탈 등)만 남겼다." },
   ];
-  const ADDED_V5 = [{ k: "void", words: ["허망", "허탈", "무상하"], why: "허무를 직접 가리키는 말. 빼는 말이 많아 범주별 10개 기준을 지키려고 넣었다(‘무상하’는 ‘무상(無償)’과 섞이지 않게 ‘하’까지 넣음). 수록 20편에는 나오지 않는다." }];
+  const ADDED_V5 = [{ k: "void", words: ["허망", "허탈", "무상하"], why: "허무를 직접 가리키는 말. 빼는 말이 많아 범주별 10개 기준을 지키려고 넣었다(‘무상하’는 ‘무상(無償)’과 섞이지 않게 ‘하’까지 넣음). 수록 19편에는 나오지 않는다." }];
 
 
   // v5.1(같은 날 다시 점검): v5의 포함 기준을 목록 전체에 다시 대 보다가, 같은 기준으로 뺐어야 할 말이 남아 있던 것을 정리했다.
@@ -3772,7 +3655,7 @@ window.PROFILE_COMPARE = [
       { k: "shame", words: ["고백", "告白", "돌이켜"], why: "말하기·되돌아보기라는 행위를 가리키는 말. 부끄러움이나 뉘우침을 스스로 담지 않고, ‘사랑 고백’·‘지난날을 돌이켜’처럼 다른 감정이나 단순한 회상에도 쓰인다." },
     ],
     added: [
-      { k: "calm", words: ["평온", "평안", "안온", "담담"], why: "평온을 직접 가리키는 말. 범주 이름인 ‘평온’조차 목록에 없었다. 수록 20편에는 나오지 않는다." },
+      { k: "calm", words: ["평온", "평안", "안온", "담담"], why: "평온을 직접 가리키는 말. 범주 이름인 ‘평온’조차 목록에 없었다. 수록 19편에는 나오지 않는다." },
     ],
   };
 
@@ -5168,7 +5051,7 @@ window.PROFILE_COMPARE = [
     renderMethod();
     selectPoem(initial.id, { fromLoad: true });
     if (initial.fixed) updateUrl(false);
-    // 웹 글꼴이 늦게 오면 그림 아래쪽 제목을 같은 장면으로 한 번 다시 그린다(장면은 같은 seed라 바뀌지 않음)
+    // 웹 글꼴이 늦게 와도 이미지 영역 글을 한 번 더 맞춘다(대표 이미지가 이미 준비됐으면 다시 불러오지 않음)
     try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.sel) renderImage(); }); } catch (e) { /* 무시 */ }
     if (new URLSearchParams(location.search).get("check") === "1") { window.__selfCheck = runSelfCheck(); goTo("selfcheck"); }
   }
@@ -5296,14 +5179,17 @@ window.PROFILE_COMPARE = [
     window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (S.sel) { renderFlow(); updateFlowSel(); renderDiagram(); renderPCA(); if (S.zoom) renderZoomBody(); } }, 150); });
     $("goMine").addEventListener("click", (e) => { e.preventDefault(); goTo("mine"); $("mineText").focus({ preventScroll: true }); });
     $("imgSave").addEventListener("click", () => {
-      // 그릴 장면이 없거나(감정 벡터 0) Canvas를 못 쓰면 저장하지 않는다. 버튼도 이미 비활성이지만 이벤트 안에서 한 번 더 막는다.
-      if (!S.scene || !S.canvasOk) { $("imgSaveMsg").textContent = S.scene ? "이 브라우저는 Canvas를 지원하지 않아 PNG로 저장할 수 없습니다." : "그릴 장면이 없어 저장하지 않았습니다."; return; }
+      // 버튼이 비활성이어도 이벤트 안에서 다시 확인한다: 로딩이 끝났고, 실패 상태가 아니며, Canvas의 그림이 지금 선택한 작품의 것일 때만 저장.
+      const st = S.img;
+      if (!imageReady()) { $("imgSaveMsg").textContent = imageStateMsg() || IMG_MSG.loading; return; }
+      if (!st.exportable) { $("imgSaveMsg").textContent = IMG_MSG.tainted; return; }
       try {
-        const a = el("a", { href: $("emoCanvas").toDataURL("image/png"), download: `sigyeol-${S.sel}-w${Math.round(S.w * 100)}.png` });
+        const a = el("a", { href: $("emoCanvas").toDataURL("image/png"), download: `sigyeol-${st.id}-w50.png` });
         document.body.appendChild(a); a.click(); a.remove();
-        $("imgSaveMsg").textContent = "현재 장면을 PNG로 저장했습니다(그림 아래쪽에 제목·시인 표시).";
-      } catch (e) { $("imgSaveMsg").textContent = "이 브라우저에서는 PNG로 저장하지 못했습니다."; }
+        $("imgSaveMsg").textContent = "대표 이미지를 PNG로 저장했습니다.";
+      } catch (e) { $("imgSaveMsg").textContent = IMG_MSG.tainted; }
     });
+    $("imgRetry").addEventListener("click", () => { if (S.sel) loadPoemImage(S.byId.get(S.sel)); });
     $("imgCopy").addEventListener("click", async () => {
       const ta = $("imgPrompt");
       const text = ta.value.trim();
@@ -5322,6 +5208,7 @@ window.PROFILE_COMPARE = [
       syncWeightControl();
       recompute();
       selectPoem(state.id, { fromLoad: true });
+      if (state.fixed) updateUrl(false);   // 없는 작품(예: 삭제된 작품)·잘못된 가중치 주소면 실제 선택으로 바로잡는다
     });
   }
 
@@ -6415,133 +6302,212 @@ window.PROFILE_COMPARE = [
   }
 
   // ---------------------------------------------------------------- F-13 감정 이미지(창가와 풍경, Canvas, 외부 호출 없음)
-  // 장면 규칙·그리기는 js/scene.js(window.PoemScene)에 따로 있다. 여기서는 현재 최종 벡터를 넘기고 결과를 보여 준다.
+  // 감정 이미지 영역은 작품별로 미리 제작한 대표 이미지를 보여 준다. 장면 규칙(window.PoemScene)은 기본 50%의 제작 참고 설명·참고 프롬프트를 만드는 데만 쓴다.
   function hexA(hex, a) {
     const n = parseInt(hex.slice(1), 16);
     return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
   }
-  const NO_PROMPT_MSG = "감지 결과가 없어 프롬프트를 생성하지 않았습니다.";
-  // 작품이나 가중치가 바뀌면 이전 결과의 ‘복사했습니다/저장했습니다’ 안내를 지운다.
+  const NO_PROMPT_MSG = "참고할 감정 장면이 없어 참고 프롬프트를 만들지 않았습니다.";
+  // 작품이 바뀌면 이전 작품의 ‘복사했습니다/저장했습니다’ 안내를 지운다(그림과 참고 프롬프트는 반영 비율과 무관하므로 비율 변경 때는 유지).
   function resetImageMsgs() {
-    const key = `${S.sel}|${Math.round(S.w * 100)}`;
-    if (S.imgKey === key) return;
-    S.imgKey = key;
+    if (S.imgMsgKey === S.sel) return;
+    S.imgMsgKey = S.sel;
     $("imgSaveMsg").textContent = "";
     $("imgCopyMsg").textContent = "";
   }
-  function setImageControls(hasScene, canvasOk) {
-    const save = $("imgSave"), copy = $("imgCopy"), ta = $("imgPrompt");
-    save.hidden = !hasScene;
-    save.disabled = !hasScene || !canvasOk;
-    copy.disabled = !hasScene || !ta.value.trim();
-    ta.placeholder = hasScene ? "" : "(프롬프트 없음)";
-    if (!hasScene) $("imgCopyMsg").textContent = NO_PROMPT_MSG;
-    else if ($("imgCopyMsg").textContent === NO_PROMPT_MSG) $("imgCopyMsg").textContent = "";
-    if (hasScene && !canvasOk) $("imgSaveMsg").textContent = "이 브라우저는 Canvas를 지원하지 않아 PNG로 저장할 수 없습니다(프롬프트는 쓸 수 있음).";
+
+  // ---- 작품별 대표 이미지(작품 제목으로 된 PNG 19장: 예 assets/poem-images/나는 왕이로소이다.png)
+  // 그림은 반영 비율과 관계없이 작품마다 하나. 설명·범례·참고 프롬프트는 기본 50%의 장면 규칙에서 한 번에 만든다.
+  // file은 실제 파일 이름(띄어쓰기 포함). person·scene은 이미지 20장을 직접 보고 확인한 내용이다.
+  const POEM_IMAGES = {
+    wang:       { file: "나는 왕이로소이다.png", person: true,  scene: "비 내리는 흐린 산을 향해 회보라빛 안락의자에 앉은 사람, 등불이 켜진 작은 탁자" },
+    jeopdong:   { file: "접동새.png", person: true,  scene: "비바람에 잎이 날리는 흐린 산, 회보라빛 안락의자에 앉은 사람, 작은 탁자" },
+    geunal:     { file: "그날이 오면.png", person: false, scene: "빛줄기가 내리는 들판과 창턱의 꽃병, 살구색 빈 안락의자" },
+    doldam:     { file: "돌담에 속삭이는 햇발.png", person: false, scene: "잔잔한 호수와 초록 언덕, 얇은 커튼, 세이지색 빈 안락의자와 책이 놓인 작은 탁자" },
+    nameuro:    { file: "남으로 창을 내겠소.png", person: false, scene: "맑은 하늘 아래 들판과 나무, 창턱의 꽃병과 작은 화분, 크림빛 빈 안락의자와 작은 탁자" },
+    goyangi:    { file: "봄은 고양이로다.png", person: false, scene: "꽃 핀 나무가 비치는 호수, 얇은 커튼, 연둣빛 빈 안락의자와 책이 놓인 작은 탁자" },
+    jeoljeong:  { file: "절정.png", person: true,  scene: "빗방울 맺힌 유리 너머 구름 사이로 빛이 드는 바다, 베이지 안락의자에 앉아 위를 올려다보는 사람, 작은 탁자" },
+    cheongpodo: { file: "청포도.png", person: false, scene: "구름 사이로 빛이 드는 바다와 창턱의 새싹 화분, 노란 빈 안락의자와 작은 탁자" },
+    chimsil:    { file: "나의 침실로.png", person: true,  scene: "보랏빛 짙은 안개, 보라색 안락의자에 앉은 사람, 등불이 켜진 작은 탁자" },
+    alsu:       { file: "알 수 없어요.png", person: false, scene: "안개 낀 호수와 언덕, 얇은 커튼, 세이지색 빈 안락의자와 책이 놓인 작은 탁자" },
+    swipge:     { file: "쉽게 씌어진 시.png", person: true,  scene: "구름 사이로 빛이 드는 바다와 유리에 비친 모습, 노란 안락의자에 앉아 위를 올려다보는 사람, 작은 탁자" },
+    chamhoe:    { file: "참회록.png", person: true,  scene: "빗방울 맺힌 유리 너머 노을 진 숲과 유리에 비친 모습, 회자줏빛 안락의자에서 턱을 괸 사람, 작은 탁자" },
+    byeol:      { file: "별 헤는 밤.png", person: true,  scene: "별이 뜬 밤 마을과 굽은 길, 빗방울 맺힌 유리, 연보랏빛 안락의자에 앉아 창밖을 올려다보는 사람, 작은 탁자" },
+    saseum:     { file: "사슴.png", person: true,  scene: "비 내리는 흐린 산, 회청색 안락의자에 앉은 사람, 작은 탁자" },
+    nongae:     { file: "논개.png", person: false, scene: "단풍과 노을, 불 켜진 기와지붕 마을, 붉은 빈 안락의자와 등불·찻잔 두 개가 놓인 작은 탁자" },
+    ppaeat:     { file: "빼앗긴 들에도 봄은 오는가.png", person: false, scene: "맑은 하늘 아래 들판과 창턱의 꽃병, 분홍빛 빈 안락의자와 작은 탁자" },
+    geoul:      { file: "거울.png", person: true,  scene: "비 내리는 안개 속 숲, 짙은 남색 안락의자에 앉은 사람, 창턱의 작은 화분, 작은 탁자" },
+    mokma:      { file: "목마와 숙녀.png", person: true,  scene: "비 내리는 흐린 산, 회색 안락의자에 앉은 사람, 작은 탁자" },
+    sewol:      { file: "세월이 가면.png", person: true,  scene: "노을과 불 켜진 마을, 장밋빛 안락의자에서 찻잔을 든 사람, 등불이 켜진 작은 탁자" },
+  };
+  // 이미지를 찾는 폴더(앞에서부터 차례로 시도): 권장 위치 assets/poem-images/, 압축을 푼 폴더를 그대로 올린 경우 한국시_이미지_20장/
+  const POEM_IMAGE_DIRS = ["assets/poem-images", "한국시_이미지_20장"];
+  const poemImagePath = (id) => `${POEM_IMAGE_DIRS[0]}/${POEM_IMAGES[id].file}`;     // 안내 문구에 보이는 기본 경로
+  // 실제 요청 주소 후보: 폴더 × 파일 이름(NFC, 그리고 Mac에서 올릴 때 생길 수 있는 NFD 자모 분리형). 띄어쓰기·한글은 주소용으로 인코딩한다.
+  function poemImageUrls(id) {
+    const f = POEM_IMAGES[id].file, out = [];
+    for (const dir of POEM_IMAGE_DIRS) for (const form of ["NFC", "NFD"]) {
+      const u = dir.split("/").map((x) => encodeURIComponent(x.normalize(form))).join("/") + "/" + encodeURIComponent(f.normalize(form));
+      if (!out.includes(u)) out.push(u);
+    }
+    return out;
   }
-  // 작품별 대표 이미지는 감정 사전 반영 비율과 관계없이 동일하게 표시한다.
-  const GENERATED_POEM_IMAGES = new Set(["wang", "jeopdong", "geunal", "doldam", "nameuro", "goyangi", "jeoljeong", "cheongpodo", "chimsil", "alsu", "swipge", "chamhoe", "byeol", "saseum", "nongae", "ppaeat", "ogamdo", "geoul", "mokma", "sewol"]);
-  const poemImageCache = new Map();
-  function loadGeneratedImage(p, sp, canvas, token) {
-    if (!GENERATED_POEM_IMAGES.has(p.id)) return;
-    const current = () => S.imgRenderToken === token && S.sel === p.id;
-    const img = poemImageCache.get(p.id) || new Image();
-    canvas.setAttribute("aria-busy", "true");
-    $("imgSave").disabled = true;
-    img.onload = () => {
-      if (!current()) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) { canvas.removeAttribute("aria-busy"); return; }
+  const poemImageCache = new Map();   // 작품 ID → 불러오기·디코딩이 끝난 Image
+  const IMG_MSG = {
+    loading: "대표 이미지를 불러오는 중이라 아직 PNG로 저장할 수 없습니다.",
+    error: "대표 이미지를 불러오지 못해 PNG로 저장할 수 없습니다.",
+    nocanvas: "이 브라우저는 Canvas를 지원하지 않아 그림을 표시·저장할 수 없습니다(참고 프롬프트는 쓸 수 있음).",
+    tainted: "이 환경에서는 브라우저 보안 설정 때문에 PNG로 저장하지 못했습니다(파일을 직접 열었다면 웹 주소로 열어 주세요).",
+  };
+  const IMG_STATE_MSGS = new Set(Object.values(IMG_MSG));
+  // 이미지 상태: S.img = { id, token, status: "loading" | "ready" | "error" | "nocanvas", exportable }
+  // ‘준비됨’은 지금 선택한 작품의 이미지가 Canvas에 실제로 그려진 때만이다.
+  function imageReady() {
+    const st = S.img, cv = $("emoCanvas");
+    return !!st && st.status === "ready" && st.id === S.sel && cv.dataset.renderedPoem === S.sel;
+  }
+  function imageStateMsg() {
+    const st = S.img;
+    if (!st || st.id !== S.sel || st.status === "loading") return IMG_MSG.loading;
+    if (st.status === "error") return IMG_MSG.error;
+    if (st.status === "nocanvas") return IMG_MSG.nocanvas;
+    if (st.status === "ready" && !st.exportable) return IMG_MSG.tainted;
+    return "";
+  }
+  function setImageControls() {
+    const save = $("imgSave"), copy = $("imgCopy"), ta = $("imgPrompt"), sm = $("imgSaveMsg");
+    const ready = imageReady();
+    save.hidden = false;
+    save.disabled = !(ready && S.img.exportable);
+    // 참고 프롬프트는 이미지 로딩과 별개: 글이 있으면 복사 가능, 빈 글이면 복사하지 않음
+    const hasPrompt = !!ta.value.trim();
+    copy.disabled = !hasPrompt;
+    ta.placeholder = hasPrompt ? "" : "(참고 프롬프트 없음)";
+    if (!hasPrompt) $("imgCopyMsg").textContent = NO_PROMPT_MSG;
+    else if ($("imgCopyMsg").textContent === NO_PROMPT_MSG) $("imgCopyMsg").textContent = "";
+    // 상태 안내는 지금 상태로만 덮어쓴다(‘저장했습니다’ 안내는 남김)
+    const m = imageStateMsg();
+    if (m) sm.textContent = m;
+    else if (IMG_STATE_MSGS.has(sm.textContent)) sm.textContent = "";
+  }
+  // 현재 선택 작품의 대표 이미지를 불러와 Canvas(1280×720)에 그린다. 요청마다 토큰을 붙여, 늦게 끝난 이전 요청은 화면을 바꾸지 못한다.
+  function loadPoemImage(p) {
+    const cv = $("emoCanvas"), notice = $("imgEmpty"), retry = $("imgRetry");
+    const token = S.imgToken = (S.imgToken || 0) + 1;
+    const st = S.img = { id: p.id, token, status: "loading", exportable: false };
+    const live = () => S.imgToken === token && S.sel === p.id;
+    const ctx = cv.getContext && cv.getContext("2d");
+    cv.dataset.renderedPoem = "";
+    retry.hidden = true;
+    if (!ctx) {
+      st.status = "nocanvas"; cv.dataset.imageState = "nocanvas"; cv.hidden = true;
+      notice.hidden = false; notice.textContent = "이 브라우저는 Canvas를 지원하지 않아 대표 이미지를 표시하지 못합니다. 아래 기준과 참고 프롬프트는 쓸 수 있습니다.";
+      setImageControls(); return;
+    }
+    // 새 작품을 불러오는 동안 이전 작품의 그림이 남지 않도록 먼저 비운다
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    cv.hidden = false;
+    const fail = (why, canRetry) => {
+      if (!live()) return;
+      st.status = "error"; st.exportable = false;
+      cv.dataset.imageState = "error"; cv.dataset.renderedPoem = ""; cv.removeAttribute("aria-busy");
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+      cv.hidden = true;
+      notice.hidden = false; notice.textContent = why; retry.hidden = !canRetry;
+      setImageControls();
+    };
+    const drawIt = (img) => {
+      if (!live()) return;
       try {
-        if (canvas.dataset.renderedPoem !== p.id) {
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          canvas.dataset.renderedPoem = p.id;
-        }
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      } catch (e) { fail(`대표 이미지를 그리지 못했습니다(${poemImagePath(p.id)}).`, true); return; }
+      let exportable = true;
+      try { ctx.getImageData(0, 0, 1, 1); } catch (e) { exportable = false; }   // 파일로 직접 연 경우 등 Canvas를 내보낼 수 없는 환경
+      st.status = "ready"; st.exportable = exportable;
+      cv.dataset.renderedPoem = p.id; cv.dataset.imageState = "ready"; cv.removeAttribute("aria-busy");
+      notice.hidden = true; notice.textContent = ""; retry.hidden = true;
+      setImageControls();
+    };
+    if (!Object.prototype.hasOwnProperty.call(POEM_IMAGES, p.id)) {
+      fail(`이 작품(ID: ${p.id})에 연결된 대표 이미지가 등록되어 있지 않습니다. 이미지 목록과 작품 ID를 확인해 주세요.`, false);
+      return;
+    }
+    const cached = poemImageCache.get(p.id);
+    if (cached) { drawIt(cached); return; }
+    cv.dataset.imageState = "loading";
+    cv.setAttribute("aria-busy", "true");
+    notice.hidden = false; notice.textContent = "대표 이미지를 불러오는 중입니다…";
+    setImageControls();
+    // 후보 주소를 차례로 시도하고, 모두 실패하면 오류를 안내한다(이전 요청이면 아무것도 바꾸지 않음)
+    const urls = poemImageUrls(p.id);
+    const tryAt = (i) => {
+      if (!live()) return;
+      const img = new Image();
+      img.onload = () => {
+        if (!(img.naturalWidth > 0 && img.naturalHeight > 0)) { fail(`대표 이미지 파일을 읽지 못했습니다(${poemImagePath(p.id)}).`, true); return; }
         poemImageCache.set(p.id, img);
-        canvas.dataset.imageSource = "generated-fixed";
-        canvas.removeAttribute("aria-busy");
-        $("imgNote").textContent = "작품별로 미리 제작한 대표 AI 이미지입니다. 감정 사전 반영 비율을 바꿔도 그림은 동일하며, 분석 수치와 추천 결과는 선택한 비율에 따라 달라집니다.";
-        const list = $("imgRuleList");
-        [...list.children].forEach((li) => {
-          if (li.textContent.startsWith("보조 감정에 따른 작은 자세 차이:")) li.remove();
-          else if (li.textContent.startsWith("인물 있는 장면 →")) li.textContent = "인물 있는 장면 → 자연스러운 비율로 의자에 앉아 창밖을 바라보는 인물. 세부 자세와 표정은 AI 이미지의 상징적 표현입니다.";
-        });
-        list.appendChild(el("li", { text: "현재 그림은 기본 50%의 장면 규칙을 참고한 작품별 고정 대표 이미지입니다. 창문·의자·인물 유무 등 장면 규칙을 참고했으며, 색 혼합량이나 세부 요소가 수치와 정확히 일치한다는 뜻은 아닙니다. 실내 나무와 나뭇가지는 제외했습니다." }));
-        canvas.setAttribute("aria-label", canvas.getAttribute("aria-label") + " 반영 비율과 무관한 작품별 대표 AI 이미지.");
-        $("imgPrompt").value = [
-          `한국 시 「${p.title}」의 기본 가중치 50% 감정 장면을 참고한 가로형 수채화 일러스트.`,
-          ...sp.items.map((it) => `${it.role === "base" ? "주요 분위기" : "보조 요소"}: ${it.outside} / ${it.inside}`),
-          `의자는 ${sp.chair.tone}의 둥근 패브릭 안락의자.`,
-          sp.figure.present ? "자연스러운 비율의 성인이 의자에 앉아 창밖을 바라봄. 등과 목을 과하게 굽히지 않고 팔다리를 자연스럽게 연결." : "사람 없이 빈 의자와 풍경만 표현.",
-          "큰 창문으로 실내와 실외를 명확히 구분. 실내 나무·나뭇가지·큰 화분 없음. 글자·로고·워터마크 없음."
-        ].join("\n");
-        setImageControls(true, true);
-      } catch (e) { fallback(); }
+        drawIt(img);
+      };
+      img.onerror = () => {
+        if (i + 1 < urls.length) tryAt(i + 1);
+        else fail(`대표 이미지를 불러오지 못했습니다(${poemImagePath(p.id)}). 파일 이름·폴더를 확인하거나 새로고침 후 ‘다시 시도’를 눌러 주세요.`, true);
+      };
+      img.src = urls[i];
     };
-    const fallback = () => {
-      if (!current()) return;
-      canvas.removeAttribute("aria-busy");
-      canvas.hidden = true;
-      canvas.dataset.imageSource = "image-error";
-      $("imgEmpty").hidden = false;
-      $("imgEmpty").textContent = "대표 이미지를 불러오지 못했습니다. 새로고침하거나 잠시 후 다시 선택해 주세요.";
-      $("imgSave").disabled = true;
-    };
-    img.onerror = fallback;
-    if (img.complete && img.naturalWidth > 0) img.onload();
-    else img.src = `assets/poem-images/${p.id}-w50.webp`;
+    tryAt(0);
+  }
+  // 기본 50% 장면 규칙으로 만든 제작 참고 프롬프트(작품마다 하나, 반영 비율·로딩 결과와 무관)
+  function refPrompt(p, sp) {
+    const sec = sp.secondary.length ? sp.secondary.map((x) => `${x.name} ${fmt(x.pct)}%`).join(", ") : "없음";
+    return [
+      `한국 시 「${p.title}」의 기본 50% 감정 장면을 참고한 가로형(16:9) 수채화 일러스트.`,
+      "넓은 창이 화면 오른쪽 대부분을 차지하고 창틀이 실내와 바깥 풍경을 분명히 나눈다. 화면 왼쪽에 둥근 등받이와 도톰한 방석의 패브릭 안락의자.",
+      `기본 50%의 주요 감정은 ${sp.items[0].name} ${fmt(sp.items[0].pct)}%, 보조 감정은 ${sec}.`,
+      ...sp.items.map((it) => `${it.role === "base" ? "주요 분위기" : "보조 요소"}: ${[it.outside && `창밖에는 ${it.outside}`, it.inside && `실내에는 ${it.inside}`].filter(Boolean).join(", ")}.`),
+      `안락의자는 ${sp.chair.tone} 계열.`,
+      sp.figure.present ? "자연스러운 비율의 성인이 의자에 앉아 창밖을 바라본다. 목과 등을 과하게 굽히지 않고 팔다리를 자연스럽게 잇는다. 시인의 초상이 아니다."
+                        : "사람 없이 빈 의자와 창밖 풍경만 표현한다.",
+      `전체 분위기는 ${sp.tone}.`,
+      "실내 나무·나뭇가지는 넣지 않는다. 그림 안에 글자·숫자·로고·워터마크는 넣지 않는다.",
+      "감정 분석을 시각적으로 옮긴 상징적 장면이며 시의 실제 장면 재현이 아니다.",
+    ].join("\n");
+  }
+  // 이미지 영역의 글(안내·범례·제작 기준·참고 프롬프트·접근성 설명). 모두 기본 50%에서 만들어 반영 비율과 이미지 로딩에 따라 바뀌지 않는다.
+  function renderImageText(p) {
+    const SC = window.PoemScene, cv = $("emoCanvas"), lg = clear($("imgLegend")), rl = clear($("imgRuleList"));
+    const vec = window.PoemEngine.combine(S.lex.get(p.id).vec, S.phat.get(p.id), 0.5).vec, ps = pct(vec);
+    const zero = !vec.some((x) => x > 0);
+    const sp = !zero && SC ? SC.spec({ vec, pct: ps, K: S.K, emos: S.EMOS, dominant: dominantOf(vec),
+      profileOnly: S.lex.get(p.id).total === 0 && !!S.phat.get(p.id) }) : null;
+    const info = Object.prototype.hasOwnProperty.call(POEM_IMAGES, p.id) ? POEM_IMAGES[p.id] : null;
+    S.scene = sp || null;
+    cv.dataset.scene = sp ? JSON.stringify({ basis: 50, dominant: sp.dominant, mods: sp.mods, figureRule: sp.figure.present }) : "";
+    $("imgNote").hidden = false;
+    if (sp) SC.summary(sp).forEach((it) => lg.appendChild(el("li", { style: `--c:${S.emo.get(it.k).color}`, "data-k": it.k, "data-role": it.role, text: it.text })));
+    $("imgLegendCap").hidden = !sp; lg.hidden = !sp;
+    rl.appendChild(el("li", { text: "기본 50% 설정의 감정 장면을 참고해 제작했습니다. 실제 그림의 색·자세·소품이 감정 비율과 정확히 대응하는 것은 아닙니다." }));
+    rl.appendChild(el("li", { text: info ? `그림에서 확인한 장면: ${info.person ? "인물 있음" : "인물 없음"} — ${info.scene}.` : "이 작품은 그림의 인물 유무와 장면을 확인한 자료가 없습니다." }));
+    if (sp) {
+      sp.items.forEach((it) => rl.appendChild(el("li", { text: `제작 참고(${it.role === "base" ? "가장 높은 감정" : "보조 감정"}) ${it.name} ${fmt(it.pct)}% → ${[it.outside, it.inside].filter(Boolean).join(", ")}` })));
+      rl.appendChild(el("li", { text: "보조 감정은 기본 50%에서 15% 이상인 감정을 큰 순서로 최대 2개까지 참고했습니다." }));
+      if (sp.profileOnly) rl.appendChild(el("li", { text: "기본 50%에서도 사전 감지 시어가 없어 해석 프로필만 반영한 참고값입니다." }));
+    } else rl.appendChild(el("li", { text: "기본 50%에서 감정 값이 모두 0이라 제작 참고 장면 규칙과 참고 프롬프트를 만들지 않았습니다." }));
+    $("imgRuleSum").textContent = info ? `(그림 확인: ${info.person ? "인물 있음" : "인물 없음"})` : "";
+    $("imgRule").hidden = false;
+    cv.setAttribute("aria-label", `「${p.title}」 대표 AI 이미지. 기본 50% 장면을 참고해 미리 제작한 그림으로, 사전 반영 비율과 관계없이 같습니다.${info ? ` ${info.person ? "인물 있음" : "인물 없음"}: ${info.scene}.` : ""}`);
+    $("imgPrompt").value = sp ? refPrompt(p, sp) : "";
   }
   function renderImage() {
     const p = S.byId.get(S.sel);
-    const vec = window.PoemEngine.combine(S.lex.get(p.id).vec, S.phat.get(p.id), 0.5).vec, ps = pct(vec);
-    const cv = $("emoCanvas"), lg = clear($("imgLegend")), empty = $("imgEmpty");
-    const SC = window.PoemScene;
     resetImageMsgs();
-    const imageToken = S.imgRenderToken = (S.imgRenderToken || 0) + 1;
-    cv.removeAttribute("aria-busy");
-    cv.dataset.imageSource = "canvas";
-    $("imgNote").textContent = "감정 비율을 풍경·빛·색감과 선택적인 인물로 옮긴 상징적 장면입니다. 시에 실제로 등장하는 장면과 다를 수 있습니다.";
-    const zero = !vec.some((x) => x > 0);
-    const sp = !zero && SC ? SC.spec({ vec, pct: ps, K: S.K, emos: S.EMOS, dominant: dominantOf(vec),
-      profileOnly: S.lex.get(p.id).total === 0 && !!S.phat.get(p.id)  }) : null;
-    S.scene = sp || null;
-    cv.dataset.scene = sp ? JSON.stringify({ dominant: sp.dominant, mods: sp.mods, figure: sp.figure.present, pose: sp.figure.pose || null }) : "";
-    if (!sp) {
-      S.canvasOk = false;
-      cv.hidden = true; $("imgNote").hidden = true; $("imgRule").hidden = true;
-      empty.hidden = false;
-      // 감정 벡터 0(감지 없음)과 장면 모듈이 없는 경우를 구분한다.
-      empty.textContent = zero
-        ? "사전 감지 0건이고 사전 100%라 최종 감정 값이 모두 0입니다. 임의의 감정 장면을 만들지 않습니다. 가중치를 낮추면 해석 프로필로 장면을 그립니다."
-        : "장면 규칙을 불러오지 못해 그림과 프롬프트를 만들지 못했습니다.";
-      $("imgPrompt").value = "";
-      setImageControls(false, false);
-      return;
-    }
-    cv.hidden = false; $("imgNote").hidden = false; empty.hidden = true;
-    const context = cv.getContext && cv.getContext("2d");
-    const ok = !!context;
-    if (context && !poemImageCache.has(p.id)) {
-      context.setTransform(1, 0, 0, 1, 0, 0);
-      context.clearRect(0, 0, cv.width, cv.height);
-      cv.dataset.renderedPoem = "";
-    }
-    S.canvasOk = !!ok;
-    if (!ok) { cv.hidden = true; lg.appendChild(el("li", { text: "이 브라우저는 Canvas를 지원하지 않아 그림을 그리지 못합니다. 아래 기준과 프롬프트는 같은 장면을 글로 설명합니다." })); }
-    SC.summary(sp).forEach((it) => lg.appendChild(el("li", { style: `--c:${S.emo.get(it.k).color}`, "data-k": it.k, "data-role": it.role, text: it.text })));
-    const rl = clear($("imgRuleList"));
-    const lines = SC.describe(sp);
-    lines.forEach((t) => rl.appendChild(el("li", { text: t })));
-    if (sp.profileOnly) rl.appendChild(el("li", { text: "사전 감지 시어가 없어 해석 프로필만 반영한 장면입니다." }));
-    rl.appendChild(el("li", { text: "감정 비율은 장면의 분위기와 요소를 고르는 데 쓰였고, 그림 속 면적과 정확히 비례하지는 않습니다." }));
-    $("imgRuleSum").textContent = `(${sp.figure.present ? "인물 있는 장면" : "인물 없는 장면"}${sp.profileOnly ? " · 해석 프로필만 반영" : ""})`;
-    $("imgRule").hidden = false;
-    cv.setAttribute("aria-label", `「${p.title}」 감정 이미지. ${SC.summary(sp).map((x) => x.text).join(", ")}. ${sp.figure.present ? "인물 있는 장면" : "인물 없는 장면"}.`);
-    $("imgPrompt").value = SC.prompt(sp, p.title);
-    setImageControls(true, S.canvasOk);
-    if (ok) loadGeneratedImage(p, sp, cv, imageToken);
+    renderImageText(p);
+    const st = S.img;
+    // 같은 작품의 이미지가 이미 준비됐거나 불러오는 중이면 다시 요청하지 않는다(반영 비율 변경·글꼴 로딩 때). 실패 상태였다면 다시 시도한다.
+    if (st && st.id === p.id && (st.status === "ready" || st.status === "loading") && (st.status !== "ready" || imageReady())) setImageControls();
+    else loadPoemImage(p);
   }
 
   // ---------------------------------------------------------------- F-09 추천
@@ -7078,7 +7044,7 @@ window.PROFILE_COMPARE = [
     b.appendChild(el("p", { class: "small", text: `${(L.WORD_START || []).map((w) => `‘${w}’`).join(", ")} — 어절 첫머리(줄 처음, 공백·문장부호 뒤)에서만 셉니다. ‘고요한 밤’, ‘고요히’는 세고, ‘그림자라고요’, ‘좋고요’처럼 어미 속에 든 ‘고요’는 세지 않습니다. 앞 글자가 한글·글자·숫자인지로 판단하며 영문 단어 경계(\\b)는 쓰지 않습니다.` }));
     b.appendChild(el("h3", { class: "mini-title", text: "사전이 구조적으로 못 가리는 것" }));
     b.appendChild(el("ul", { class: "small" },
-      el("li", { text: "부분 문자열: 어간으로 찾기 때문에 더 긴 낱말 속에서도 일치합니다(예: ‘배우는’ 속 ‘우는’, ‘한가운데’ 속 ‘한가’, ‘구분하’ 속 ‘분하’, ‘의지(依支)하다’ 속 ‘의지’). 수록 20편에서 확인된 경우만 차단어·첫머리 조건으로 막았습니다." }),
+      el("li", { text: "부분 문자열: 어간으로 찾기 때문에 더 긴 낱말 속에서도 일치합니다(예: ‘배우는’ 속 ‘우는’, ‘한가운데’ 속 ‘한가’, ‘구분하’ 속 ‘분하’, ‘의지(依支)하다’ 속 ‘의지’). 수록 19편에서 확인된 경우만 차단어·첫머리 조건으로 막았습니다." }),
       el("li", { text: "중의성: 같은 말이 문맥에 따라 다른 감정이 됩니다(‘시름없이’ = 근심 없이 / 근심으로 맥없이, ‘울고’ = 사람의 울음 / 닭 울음)." }),
       el("li", { text: "부정: ‘걱정도 없이’처럼 감정어 뒤의 부정을 보지 않습니다. 부정형이 오히려 감정을 강조하는 경우(‘못잊어’)도 있어 한 가지 규칙으로 지우거나 뒤집지 않았습니다." }),
       el("li", { text: "반어·역설·감정의 주인: 말과 뜻이 반대인 표현, 화자가 아닌 인물의 감정(‘의붓어미 시샘’)도 글자대로 셉니다. 이런 차이는 ‘분석이 놓친 부분’과 해석 프로필에서 다룹니다." })));
