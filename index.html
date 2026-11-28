@@ -6316,7 +6316,7 @@ window.PROFILE_COMPARE = [
     $("imgCopyMsg").textContent = "";
   }
 
-  // ---- 작품별 대표 이미지(작품 제목으로 된 PNG 19장: 예 assets/poem-images/나는 왕이로소이다.png)
+  // ---- 작품별 대표 이미지(작품 제목으로 된 PNG 19장: 예 나는 왕이로소이다.png — index.html과 같은 위치)
   // 그림은 반영 비율과 관계없이 작품마다 하나. 설명·범례·참고 프롬프트는 기본 50%의 장면 규칙에서 한 번에 만든다.
   // file은 실제 파일 이름(띄어쓰기 포함). person·scene은 이미지 20장을 직접 보고 확인한 내용이다.
   const POEM_IMAGES = {
@@ -6340,14 +6340,14 @@ window.PROFILE_COMPARE = [
     mokma:      { file: "목마와 숙녀.png", person: true,  scene: "비 내리는 흐린 산, 회색 안락의자에 앉은 사람, 작은 탁자" },
     sewol:      { file: "세월이 가면.png", person: true,  scene: "노을과 불 켜진 마을, 장밋빛 안락의자에서 찻잔을 든 사람, 등불이 켜진 작은 탁자" },
   };
-  // 이미지를 찾는 폴더(앞에서부터 차례로 시도): 권장 위치 assets/poem-images/, 압축을 푼 폴더를 그대로 올린 경우 한국시_이미지_20장/
-  const POEM_IMAGE_DIRS = ["assets/poem-images", "한국시_이미지_20장"];
-  const poemImagePath = (id) => `${POEM_IMAGE_DIRS[0]}/${POEM_IMAGES[id].file}`;     // 안내 문구에 보이는 기본 경로
+  // 이미지를 찾는 위치(앞에서부터 차례로 시도): 저장소 맨 위(index.html과 같은 폴더, 지금 배포 위치) → assets/poem-images/ → 한국시_이미지_20장/
+  const POEM_IMAGE_DIRS = ["", "assets/poem-images", "한국시_이미지_20장"];
+  const poemImagePath = (id) => (POEM_IMAGE_DIRS[0] ? `${POEM_IMAGE_DIRS[0]}/` : "") + POEM_IMAGES[id].file;     // 안내 문구에 보이는 기본 경로
   // 실제 요청 주소 후보: 폴더 × 파일 이름(NFC, 그리고 Mac에서 올릴 때 생길 수 있는 NFD 자모 분리형). 띄어쓰기·한글은 주소용으로 인코딩한다.
   function poemImageUrls(id) {
     const f = POEM_IMAGES[id].file, out = [];
     for (const dir of POEM_IMAGE_DIRS) for (const form of ["NFC", "NFD"]) {
-      const u = dir.split("/").map((x) => encodeURIComponent(x.normalize(form))).join("/") + "/" + encodeURIComponent(f.normalize(form));
+      const u = (dir ? dir.split("/").map((x) => encodeURIComponent(x.normalize(form))).join("/") + "/" : "") + encodeURIComponent(f.normalize(form));
       if (!out.includes(u)) out.push(u);
     }
     return out;
