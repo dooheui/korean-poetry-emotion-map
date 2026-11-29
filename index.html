@@ -568,6 +568,8 @@ main { gap:12px; }
 #emoCanvas[hidden] { display: none; }
 #imgRetry[hidden] { display: none; }
 .img-note { margin: 0.5rem 0 0.25rem; color: var(--muted); max-width: 640px; }
+.img-why { margin: 0.6rem 0 0.25rem; line-height: 1.6; max-width: 640px; }
+.img-why b { margin-right: 0.3rem; }
 .img-legend { list-style: none; margin: 0 0 0.5rem; padding: 0; max-width: 640px; }
 .img-legend li { padding: 2px 0 2px 14px; position: relative; line-height: 1.5; }
 .img-legend li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--c, #b9ad9b); }
@@ -816,6 +818,7 @@ main { gap:12px; }
           <canvas id="emoCanvas" width="1280" height="720" role="img" aria-label="대표 이미지"></canvas>
           <p id="imgEmpty" class="notice small" role="status" aria-live="polite" hidden></p>
           <div class="row-btns"><button type="button" id="imgRetry" class="tbtn" hidden>다시 시도</button></div>
+          <p id="imgWhy" class="img-why" hidden><b>이렇게 만든 이유</b> <span id="imgWhyText"></span></p>
           <p id="imgNote" class="img-note small">작품별로 미리 제작한 대표 AI 이미지입니다. 사전 반영 비율을 바꿔도 그림은 유지되며, 분석 수치와 추천은 선택한 비율에 따라 달라집니다.</p>
           <p id="imgLegendCap" class="small muted">제작 참고값 · 기본 50% (현재 선택한 비율의 분석 결과와 다를 수 있음)</p>
           <ul id="imgLegend" class="img-legend small" aria-label="대표 이미지 제작 참고값(기본 50%)"></ul>
@@ -2632,7 +2635,7 @@ window.POEM_DATA = [
    "scanChecked": false
   },
   "textMethod": "위키문헌 같은 문서에 실린 ‘현대어’ 본을 그대로 옮겼다. 옛 표기 원문은 ‘원문 보기’로 함께 볼 수 있다. 원전 스캔과는 대조하지 못했다.",
-  "textCheck": "2026-11-28: 위키문헌 문서를 다시 내려받아 같은 처리로 만든 본문이 앱 본문과 글자·문장부호·행·연까지 같음을 확인했다. 이 문서에는 스캔 연결이 없어 원전 지면이나 스캔과는 대조하지 못했다. 2026-11-29: 학생 본인이 표에 적은 출처와 직접 대조해 글자·행·연 구분이 같음을 확인했다. 2026-11-29(후): 옛한글이 많아 읽기 어려워, 본문을 같은 위키문헌 문서의 ‘현대어’ 본으로 바꿨다(문서에서 글자 그대로 옮김). 이전 본문(옛 표기 원문)은 ‘원문 보기’에 남겼다.",
+  "textCheck": "2026-11-28: 위키문헌 문서를 다시 내려받아 같은 처리로 만든 본문이 앱 본문과 글자·문장부호·행·연까지 같음을 확인했다. 이 문서에는 스캔 연결이 없어 원전 지면이나 스캔과는 대조하지 못했다. 2026-11-29: 학생 본인이 표에 적은 출처와 직접 대조해 글자·행·연 구분이 같음을 확인했다. 2026-11-29(후): 옛한글이 많아 읽기 어려워, 본문을 같은 위키문헌 문서의 ‘현대어’ 본으로 바꿨다(문서에서 글자 그대로 옮김). 이전 본문(옛 표기 원문)은 ‘원문 보기’에 남겼다. 같은 날 학생 본인이 바뀐 본문을 출처의 ‘현대어’ 본과 직접 대조해 같음을 확인했다.",
   "titleInEdition": null,
   "titleNote": null,
   "epigraph": null,
@@ -5828,21 +5831,21 @@ window.PROFILE_COMPARE = [
   // 그림은 반영 비율과 관계없이 작품마다 하나. 설명·범례·참고 프롬프트는 기본 50%의 장면 규칙에서 한 번에 만든다.
   // file은 실제 파일 이름(띄어쓰기 포함). person·scene은 이미지 20장을 직접 보고 확인한 내용이다.
   const POEM_IMAGES = {
-    wang:       { file: "나는 왕이로소이다.png", person: true,  scene: "비 내리는 흐린 산을 향해 회보라빛 안락의자에 앉은 사람, 등불이 켜진 작은 탁자" },
-    jeopdong:   { file: "접동새.png", person: true,  scene: "비바람에 잎이 날리는 흐린 산, 회보라빛 안락의자에 앉은 사람, 작은 탁자" },
-    geunal:     { file: "그날이 오면.png", person: false, scene: "빛줄기가 내리는 들판과 창턱의 꽃병, 살구색 빈 안락의자" },
-    doldam:     { file: "돌담에 속삭이는 햇발.png", person: false, scene: "잔잔한 호수와 초록 언덕, 얇은 커튼, 세이지색 빈 안락의자와 책이 놓인 작은 탁자" },
-    nameuro:    { file: "남으로 창을 내겠소.png", person: false, scene: "맑은 하늘 아래 들판과 나무, 창턱의 꽃병과 작은 화분, 크림빛 빈 안락의자와 작은 탁자" },
-    jeoljeong:  { file: "절정.png", person: true,  scene: "빗방울 맺힌 유리 너머 구름 사이로 빛이 드는 바다, 베이지 안락의자에 앉아 위를 올려다보는 사람, 작은 탁자" },
-    chimsil:    { file: "나의 침실로.png", person: true,  scene: "보랏빛 짙은 안개, 보라색 안락의자에 앉은 사람, 등불이 켜진 작은 탁자" },
-    alsu:       { file: "알 수 없어요.png", person: false, scene: "안개 낀 호수와 언덕, 얇은 커튼, 세이지색 빈 안락의자와 책이 놓인 작은 탁자" },
-    swipge:     { file: "쉽게 씌어진 시.png", person: true,  scene: "구름 사이로 빛이 드는 바다와 유리에 비친 모습, 노란 안락의자에 앉아 위를 올려다보는 사람, 작은 탁자" },
-    chamhoe:    { file: "참회록.png", person: true,  scene: "빗방울 맺힌 유리 너머 노을 진 숲과 유리에 비친 모습, 회자줏빛 안락의자에서 턱을 괸 사람, 작은 탁자" },
-    byeol:      { file: "별 헤는 밤.png", person: true,  scene: "별이 뜬 밤 마을과 굽은 길, 빗방울 맺힌 유리, 연보랏빛 안락의자에 앉아 창밖을 올려다보는 사람, 작은 탁자" },
-    saseum:     { file: "사슴.png", person: true,  scene: "비 내리는 흐린 산, 회청색 안락의자에 앉은 사람, 작은 탁자" },
-    ppaeat:     { file: "빼앗긴 들에도 봄은 오는가.png", person: false, scene: "맑은 하늘 아래 들판, 빗방울 맺힌 유리, 창턱의 꽃병, 살구색 빈 안락의자" },
-    geoul:      { file: "거울.png", person: true,  scene: "비 내리는 안개 속 숲, 짙은 남색 안락의자에 앉은 사람, 창턱의 작은 화분, 작은 탁자" },
-    sewol:      { file: "세월이 가면.png", person: true,  scene: "노을과 불 켜진 마을, 장밋빛 안락의자에서 찻잔을 든 사람, 등불이 켜진 작은 탁자" },
+    wang:       { file: "나는 왕이로소이다.png", person: true,  scene: "비 내리는 흐린 산을 향해 회보라빛 안락의자에 앉은 사람, 등불이 켜진 작은 탁자", why: "비 내리는 흐린 산과 고개 숙인 사람으로 ‘눈물의 왕’의 깊은 슬픔을 표현했습니다. 탁자 위에 켜 둔 등불로 어머니를 향한 사랑과 기댐을 함께 담았습니다." },
+    jeopdong:   { file: "접동새.png", person: true,  scene: "비바람에 잎이 날리는 흐린 산, 회보라빛 안락의자에 앉은 사람, 작은 탁자", why: "비바람이 몰아치는 산과 고개 숙인 사람으로 누나를 잃은 슬픔을 표현했습니다. 바람에 흩날리는 잎으로 원통함을, 멀리 보이는 마을 불빛으로 그리움을 더했습니다." },
+    geunal:     { file: "그날이 오면.png", person: false, scene: "빛줄기가 내리는 들판과 창턱의 꽃병, 살구색 빈 안락의자", why: "구름 사이로 빛줄기가 내리는 밝은 들판과 꽃병으로 그날이 왔을 때의 벅찬 기쁨과 희망을 표현했습니다. 사람 없이 살구색 빈 의자를 두어 아직 오지 않은 그날을 기다리는 느낌을 담았습니다." },
+    doldam:     { file: "돌담에 속삭이는 햇발.png", person: false, scene: "잔잔한 호수와 초록 언덕, 얇은 커튼, 세이지색 빈 안락의자와 책이 놓인 작은 탁자", why: "잔잔한 호수와 초록 언덕, 얇은 커튼과 책으로 고요하고 평온한 마음을 표현했습니다. 바닥까지 드는 햇살로 봄날의 밝은 기쁨을 더했고, 사람 없이 세이지색 빈 의자를 두었습니다." },
+    nameuro:    { file: "남으로 창을 내겠소.png", person: false, scene: "맑은 하늘 아래 들판과 나무, 창턱의 꽃병과 작은 화분, 크림빛 빈 안락의자와 작은 탁자", why: "넓은 창 너머 밝은 들판과 나무로 자연과 함께 사는 삶의 기쁨을 표현했습니다. 창턱의 꽃병과 작은 화분, 크림빛 빈 의자로 욕심 없이 만족하는 평온함을 담았습니다." },
+    jeoljeong:  { file: "절정.png", person: true,  scene: "빗방울 맺힌 유리 너머 구름 사이로 빛이 드는 바다, 베이지 안락의자에 앉아 위를 올려다보는 사람, 작은 탁자", why: "먹구름과 거친 바다, 유리창의 빗방울로 극한 상황의 고통과 불안을 표현했습니다. 구름 사이로 내리는 빛과 그 빛을 올려다보는 사람으로 절망을 넘어서려는 의지를 담았습니다." },
+    chimsil:    { file: "나의 침실로.png", person: true,  scene: "보랏빛 짙은 안개, 보라색 안락의자에 앉은 사람, 등불이 켜진 작은 탁자", why: "창밖을 가득 채운 짙은 보랏빛 안개로 마돈나를 기다리는 불안을 표현했습니다. 켜 둔 등불 곁에서 창밖을 바라보는 사람으로 간절한 사랑을 담았습니다." },
+    alsu:       { file: "알 수 없어요.png", person: false, scene: "안개 낀 호수와 언덕, 얇은 커튼, 세이지색 빈 안락의자와 책이 놓인 작은 탁자", why: "잔잔한 호수와 커튼, 책으로 평온함을 표현했습니다. 호수 위의 안개로 알 수 없는 ‘님’의 신비로움을, 멀리 보이는 작은 불빛으로 님을 향한 그리움을 더했고, 사람 없이 빈 의자를 두었습니다." },
+    swipge:     { file: "쉽게 씌어진 시.png", person: true,  scene: "구름 사이로 빛이 드는 바다와 유리에 비친 모습, 노란 안락의자에 앉아 위를 올려다보는 사람, 작은 탁자", why: "구름 사이로 빛이 드는 바다와 위를 올려다보는 사람으로 ‘시대처럼 올 아침’을 기다리는 희망을 표현했습니다. 유리창의 빗방울로 슬픔을, 유리에 비친 자기 모습으로 스스로를 돌아보는 부끄러움을 담았습니다." },
+    chamhoe:    { file: "참회록.png", person: true,  scene: "빗방울 맺힌 유리 너머 노을 진 숲과 유리에 비친 모습, 회자줏빛 안락의자에서 턱을 괸 사람, 작은 탁자", why: "유리창에 비친 자기 모습과 턱을 괴고 생각에 잠긴 사람으로 녹 낀 거울 앞의 참회와 부끄러움을 표현했습니다. 해 질 녘 숲과 빗방울로 그 속의 슬픔을 더했습니다." },
+    byeol:      { file: "별 헤는 밤.png", person: true,  scene: "별이 뜬 밤 마을과 굽은 길, 빗방울 맺힌 유리, 연보랏빛 안락의자에 앉아 창밖을 올려다보는 사람, 작은 탁자", why: "별이 뜬 밤하늘과 먼 마을까지 이어진 굽은 길, 작은 불빛들로 멀리 있는 이름과 어머니를 향한 그리움을 표현했습니다. 유리창의 빗방울로 쓸쓸함을, 희미하게 비친 모습으로 부끄러움을 담았습니다." },
+    saseum:     { file: "사슴.png", person: true,  scene: "비 내리는 흐린 산, 회청색 안락의자에 앉은 사람, 작은 탁자", why: "비 내리는 흐린 산과 고개 숙인 사람으로 목이 길어 슬픈 사슴의 슬픔을 표현했습니다. 멀리 보이는 산과 작은 불빛으로 먼 데 산을 바라보는 향수를 담았습니다." },
+    ppaeat:     { file: "빼앗긴 들에도 봄은 오는가.png", person: false, scene: "맑은 하늘 아래 들판, 빗방울 맺힌 유리, 창턱의 꽃병, 살구색 빈 안락의자", why: "넓은 창밖의 밝은 봄 들판에 유리창의 빗방울을 겹쳐, 기쁨 속에 남은 슬픔을 표현했습니다. 사람 없이 살구색 안락의자와 꽃병을 배치했습니다." },
+    geoul:      { file: "거울.png", person: true,  scene: "비 내리는 안개 속 숲, 짙은 남색 안락의자에 앉은 사람, 창턱의 작은 화분, 작은 탁자", why: "짙은 안개에 가린 숲과 남색 의자, 어둑한 방으로 거울 속의 나를 만날 수 없는 불안을 표현했습니다. 유리창의 빗방울로 슬픔을, 창턱의 작은 화분으로 조용함을 더했습니다." },
+    sewol:      { file: "세월이 가면.png", person: true,  scene: "노을과 불 켜진 마을, 장밋빛 안락의자에서 찻잔을 든 사람, 등불이 켜진 작은 탁자", why: "노을 진 하늘 아래 불 켜진 마을과 찻잔을 든 사람, 장밋빛 의자로 지나간 사랑을 표현했습니다. 멀리 이어진 마을 불빛으로 이름은 잊어도 남아 있는 그리움을 담았습니다." },
   };
   // 이미지를 찾는 위치(앞에서부터 차례로 시도): 저장소 맨 위(index.html과 같은 폴더, 지금 배포 위치) → assets/poem-images/ → 한국시_이미지_20장/
   const POEM_IMAGE_DIRS = ["", "assets/poem-images", "한국시_이미지_20장"];
@@ -5990,6 +5993,8 @@ window.PROFILE_COMPARE = [
     S.scene = sp || null;
     cv.dataset.scene = sp ? JSON.stringify({ basis: 50, dominant: sp.dominant, mods: sp.mods, figureRule: sp.figure.present }) : "";
     $("imgNote").hidden = false;
+    $("imgWhyText").textContent = info && info.why ? info.why : "";
+    $("imgWhy").hidden = !(info && info.why);
     if (sp) SC.summary(sp).forEach((it) => lg.appendChild(el("li", { style: `--c:${S.emo.get(it.k).color}`, "data-k": it.k, "data-role": it.role, text: it.text })));
     $("imgLegendCap").hidden = !sp; lg.hidden = !sp;
     rl.appendChild(el("li", { text: "기본 50% 설정의 감정 장면을 참고해 제작했습니다. 실제 그림의 색·자세·소품이 감정 비율과 정확히 대응하는 것은 아닙니다." }));
